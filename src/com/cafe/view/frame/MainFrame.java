@@ -7,7 +7,10 @@ import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.base.BasePanel;
 import com.cafe.view.panel.CategoryPanel;
 import com.cafe.view.panel.DashboardPanel;
+import com.cafe.view.panel.PosPanel;
 import com.cafe.view.panel.ProductPanel;
+import com.cafe.view.panel.PurchasePanel;
+import com.cafe.view.panel.StockPanel;
 import com.cafe.view.panel.SupplierPanel;
 import com.cafe.view.panel.UserPanel;
 import com.cafe.view.theme.Theme;
@@ -96,6 +99,9 @@ public class MainFrame extends JFrame {
         if (hasAccess(Feature.DASHBOARD)) {
             addPage(PAGE_DASHBOARD, "Dashboard", new DashboardPanel(appContext));
         }
+        if (hasAccess(Feature.POS_SALES)) {
+            addPage(PAGE_POS, "POS Kasir", new PosPanel(appContext));
+        }
         if (hasAccess(Feature.MASTER_CATEGORY)) {
             addPage(PAGE_CATEGORY, "Kategori", new CategoryPanel(appContext));
         }
@@ -107,6 +113,12 @@ public class MainFrame extends JFrame {
         }
         if (hasAccess(Feature.USER_MANAGEMENT)) {
             addPage(PAGE_USER, "Pengguna", new UserPanel(appContext));
+        }
+        if (hasAccess(Feature.STOCK_PURCHASE)) {
+            addPage(PAGE_PURCHASE, "Pembelian Stok", new PurchasePanel(appContext));
+        }
+        if (hasAccess(Feature.STOCK_ADJUSTMENT)) {
+            addPage(PAGE_STOCK, "Manajemen Stok", new StockPanel(appContext));
         }
     }
 
