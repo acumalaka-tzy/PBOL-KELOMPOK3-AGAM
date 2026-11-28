@@ -10,6 +10,7 @@ import com.cafe.view.panel.DashboardPanel;
 import com.cafe.view.panel.PosPanel;
 import com.cafe.view.panel.ProductPanel;
 import com.cafe.view.panel.PurchasePanel;
+import com.cafe.view.panel.ReportPanel;
 import com.cafe.view.panel.StockPanel;
 import com.cafe.view.panel.SupplierPanel;
 import com.cafe.view.panel.UserPanel;
@@ -119,6 +120,9 @@ public class MainFrame extends JFrame {
         }
         if (hasAccess(Feature.STOCK_ADJUSTMENT)) {
             addPage(PAGE_STOCK, "Manajemen Stok", new StockPanel(appContext));
+        }
+        if (hasAccess(Feature.TRANSACTION_HISTORY)) {
+            addPage(PAGE_REPORT, "Laporan & Riwayat", new ReportPanel(appContext));
         }
     }
 
