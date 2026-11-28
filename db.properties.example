@@ -1,0 +1,5 @@
+# Konfigurasi koneksi PostgreSQL untuk Warkop Agam POS
+# Salin file ini menjadi db.properties dan sesuaikan kredensial lokal Anda.
+db.url=jdbc:postgresql://localhost:5432/warkop_agam_pos
+db.username=postgres
+db.password=
