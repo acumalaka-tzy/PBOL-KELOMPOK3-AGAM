@@ -5,7 +5,11 @@ import com.cafe.model.User;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.base.BasePanel;
+import com.cafe.view.panel.CategoryPanel;
 import com.cafe.view.panel.DashboardPanel;
+import com.cafe.view.panel.ProductPanel;
+import com.cafe.view.panel.SupplierPanel;
+import com.cafe.view.panel.UserPanel;
 import com.cafe.view.theme.Theme;
 
 import javax.swing.BorderFactory;
@@ -91,6 +95,18 @@ public class MainFrame extends JFrame {
     private void registerAccessiblePages() {
         if (hasAccess(Feature.DASHBOARD)) {
             addPage(PAGE_DASHBOARD, "Dashboard", new DashboardPanel(appContext));
+        }
+        if (hasAccess(Feature.MASTER_CATEGORY)) {
+            addPage(PAGE_CATEGORY, "Kategori", new CategoryPanel(appContext));
+        }
+        if (hasAccess(Feature.MASTER_PRODUCT)) {
+            addPage(PAGE_PRODUCT, "Produk & Menu", new ProductPanel(appContext));
+        }
+        if (hasAccess(Feature.MASTER_SUPPLIER)) {
+            addPage(PAGE_SUPPLIER, "Supplier", new SupplierPanel(appContext));
+        }
+        if (hasAccess(Feature.USER_MANAGEMENT)) {
+            addPage(PAGE_USER, "Pengguna", new UserPanel(appContext));
         }
     }
 
