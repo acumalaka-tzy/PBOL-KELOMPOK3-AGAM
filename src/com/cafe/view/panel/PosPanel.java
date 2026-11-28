@@ -305,8 +305,10 @@ public class PosPanel extends BasePanel {
             return;
         }
         Product selected = catalogProducts.get(row);
-        if (selected.getStock() <= 0) {
-            Theme.showWarning(this, "Stok '" + selected.getName() + "' sedang kosong.");
+        int inCartQty = getCartQtyForProduct(selected.getId());
+        if (selected.getStock() <= inCartQty) {
+            Theme.showWarning(this, "Stok '" + selected.getName() + "' tidak mencukupi (tersedia: "
+                    + selected.getStock() + ").");
             return;
         }
 
@@ -345,6 +347,16 @@ public class PosPanel extends BasePanel {
         } catch (Exception ex) {
             Theme.showError(this, ex.getMessage());
         }
+    }
+
+    private int getCartQtyForProduct(int productId) {
+        int sum = 0;
+        for (SaleDetail d : cartItems) {
+            if (d.getProductId() == productId) {
+                sum += d.getQuantity();
+            }
+        }
+        return sum;
     }
 
     private void changeCartQty(int delta) {
