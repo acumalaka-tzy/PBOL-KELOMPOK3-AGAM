@@ -91,15 +91,14 @@ public class ProductPanel extends BasePanel {
             loadProducts();
         });
 
-        JPanel rightActions = new JPanel(new FlowLayout(FlowLayout.RIGHT, Theme.PADDING_XS, 0));
-        rightActions.setOpaque(false);
-        rightActions.add(searchField);
-        rightActions.add(filterCategoryCombo);
-        rightActions.add(filterAvailCombo);
-        rightActions.add(searchBtn);
-        rightActions.add(resetBtn);
+        JPanel filterBar = createCardPanel(new FlowLayout(FlowLayout.LEFT, Theme.PADDING_XS, 2));
+        filterBar.add(searchField);
+        filterBar.add(filterCategoryCombo);
+        filterBar.add(filterAvailCombo);
+        filterBar.add(searchBtn);
+        filterBar.add(resetBtn);
 
-        add(createPageHeader("Kelola Produk & Menu", "Manajemen harga, stok awal, dan ketersediaan menu.", rightActions),
+        add(createPageHeader("Kelola Produk & Menu", "Manajemen harga, stok awal, dan ketersediaan menu.", null),
                 BorderLayout.NORTH);
 
         tableModel = new DefaultTableModel(
@@ -229,11 +228,16 @@ public class ProductPanel extends BasePanel {
 
         formCard.add(btnGrid, BorderLayout.SOUTH);
 
-        JPanel body = new JPanel(new BorderLayout(Theme.PADDING_MD, 0));
-        body.setOpaque(false);
-        body.add(tableCard, BorderLayout.CENTER);
-        body.add(formCard, BorderLayout.EAST);
-        add(body, BorderLayout.CENTER);
+        JPanel centerArea = new JPanel(new BorderLayout(0, Theme.PADDING_SM));
+        centerArea.setOpaque(false);
+        centerArea.add(filterBar, BorderLayout.NORTH);
+
+        JPanel splitBody = new JPanel(new BorderLayout(Theme.PADDING_MD, 0));
+        splitBody.setOpaque(false);
+        splitBody.add(tableCard, BorderLayout.CENTER);
+        splitBody.add(formCard, BorderLayout.EAST);
+        centerArea.add(splitBody, BorderLayout.CENTER);
+        add(centerArea, BorderLayout.CENTER);
 
         updateButtonState();
     }
