@@ -29,6 +29,10 @@ public interface ProductDao {
 
     void updateAvailability(int productId, boolean available);
 
+    boolean adjustStock(int productId, int delta);
+
+    void updateStock(int productId, int newStock);
+
     boolean existsByNameInCategory(String name, int categoryId);
 
     boolean existsByNameInCategoryAndNotId(String name, int categoryId, int excludeId);
