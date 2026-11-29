@@ -141,4 +141,37 @@ public class Sale implements Identifiable {
     public void setPayment(Payment payment) {
         this.payment = payment;
     }
+
+    public void addDetail(SaleDetail detail) {
+        if (detail != null) {
+            this.details.add(detail);
+            recalculateTotal();
+        }
+    }
+
+    public BigDecimal recalculateTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (SaleDetail detail : details) {
+            total = total.add(detail.calculateSubtotal());
+        }
+        this.totalAmount = total;
+        return this.totalAmount;
+    }
+
+    public int getTotalQuantity() {
+        int totalQty = 0;
+        for (SaleDetail detail : details) {
+            totalQty += detail.getQuantity();
+        }
+        return totalQty;
+    }
+
+    public boolean isCompleted() {
+        return STATUS_COMPLETED.equalsIgnoreCase(status);
+    }
+
+    @Override
+    public String toString() {
+        return "Sale{" + saleNumber + ", " + serviceType + ", total=" + totalAmount + ", status=" + status + "}";
+    }
 }
