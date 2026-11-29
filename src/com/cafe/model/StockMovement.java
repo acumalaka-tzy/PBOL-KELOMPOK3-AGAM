@@ -143,4 +143,22 @@ public class StockMovement implements Identifiable {
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
+    public boolean isInbound() {
+        return TYPE_IN.equalsIgnoreCase(movementType);
+    }
+
+    public boolean isOutbound() {
+        return TYPE_OUT.equalsIgnoreCase(movementType);
+    }
+
+    public boolean isAdjustment() {
+        return TYPE_ADJUSTMENT.equalsIgnoreCase(movementType);
+    }
+
+    @Override
+    public String toString() {
+        return "StockMovement{productId=" + productId + ", type=" + movementType
+                + ", qty=" + quantity + ", ref=" + referenceType + "}";
+    }
 }
