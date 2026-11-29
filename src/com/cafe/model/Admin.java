@@ -22,7 +22,9 @@ public class Admin extends User {
 
     @Override
     public boolean canAccessFeature(Feature feature) {
-        return feature != null;
+        return feature != null
+                && feature != Feature.POS_SALES
+                && feature != Feature.PAYMENT_RECEIPT;
     }
 
     @Override
