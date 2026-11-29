@@ -159,6 +159,25 @@ public class StockPanel extends BasePanel {
         };
         JTable movementTable = new JTable(movementModel);
         Theme.styleTable(movementTable);
+        Theme.enableHorizontalScroll(movementTable, 140, 170, 90, 55, 100, 145, 340);
+        movementTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    int row = movementTable.getSelectedRow();
+                    if (row >= 0) {
+                        String detail = "Waktu     : " + movementModel.getValueAt(row, 0) + "\n"
+                                + "Produk    : " + movementModel.getValueAt(row, 1) + "\n"
+                                + "Tipe      : " + movementModel.getValueAt(row, 2) + "\n"
+                                + "Qty       : " + movementModel.getValueAt(row, 3) + "\n"
+                                + "Referensi : " + movementModel.getValueAt(row, 4) + "\n"
+                                + "Petugas   : " + movementModel.getValueAt(row, 5) + "\n\n"
+                                + "Catatan:\n" + movementModel.getValueAt(row, 6);
+                        Theme.showDetailDialog(StockPanel.this, "Detail Pergerakan Stok", detail);
+                    }
+                }
+            }
+        });
         bottomCard.add(new JScrollPane(movementTable), BorderLayout.CENTER);
 
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, topPanel, bottomCard);

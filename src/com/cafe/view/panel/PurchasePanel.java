@@ -50,6 +50,7 @@ public class PurchasePanel extends BasePanel {
 
     private final DefaultTableModel historyModel;
     private final List<PurchaseDetail> draftItems = new ArrayList<>();
+    private List<Purchase> purchaseHistory = new ArrayList<>();
 
     public PurchasePanel(AppContext appContext) {
         this.appContext = appContext;
@@ -168,6 +169,15 @@ public class PurchasePanel extends BasePanel {
         };
         JTable historyTable = new JTable(historyModel);
         Theme.styleTable(historyTable);
+        Theme.enableHorizontalScroll(historyTable, 155, 175, 145, 115, 145);
+        historyTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent e) {
+                if (e.getClickCount() == 2) {
+                    showSelectedPurchaseDetail(historyTable.getSelectedRow());
+                }
+            }
+        });
         historyCard.add(new JScrollPane(historyTable), BorderLayout.CENTER);
 
         JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, formCard, historyCard);
@@ -271,7 +281,8 @@ public class PurchasePanel extends BasePanel {
     private void loadHistory() {
         try {
             historyModel.setRowCount(0);
-            for (Purchase p : appContext.searchPurchases(null, null, null, null)) {
+            purchaseHistory = appContext.searchPurchases(null, null, null, null);
+            for (Purchase p : purchaseHistory) {
                 historyModel.addRow(new Object[]{
                         p.getPurchaseNumber(),
                         p.getSupplierName() != null ? p.getSupplierName() : "-",
@@ -282,6 +293,32 @@ public class PurchasePanel extends BasePanel {
             }
         } catch (Exception ex) {
             Theme.showError(this, "Gagal memuat riwayat pembelian: " + ex.getMessage());
+        }
+    }
+
+    private void showSelectedPurchaseDetail(int row) {
+        if (row < 0 || row >= purchaseHistory.size()) {
+            return;
+        }
+        Purchase p = purchaseHistory.get(row);
+        try {
+            List<PurchaseDetail> details = appContext.getPurchaseDetails(p.getId());
+            StringBuilder sb = new StringBuilder();
+            sb.append("No. Pembelian : ").append(p.getPurchaseNumber()).append("\n")
+              .append("Tanggal       : ").append(Theme.formatDateTime(p.getPurchaseDate())).append("\n")
+              .append("Supplier      : ").append(p.getSupplierName() != null ? p.getSupplierName() : "-").append("\n")
+              .append("Admin         : ").append(p.getAdminName() != null ? p.getAdminName() : "-").append("\n")
+              .append("Total         : ").append(Theme.formatRupiah(p.getTotalAmount())).append("\n\n")
+              .append("Rincian Item:\n");
+            for (PurchaseDetail d : details) {
+                sb.append("- ").append(d.getProductName() != null ? d.getProductName() : "Produk #" + d.getProductId())
+                  .append(" | Qty: ").append(d.getQuantity())
+                  .append(" x ").append(Theme.formatRupiah(d.getPurchasePrice()))
+                  .append(" = ").append(Theme.formatRupiah(d.getSubtotal())).append("\n");
+            }
+            Theme.showDetailDialog(this, "Detail Pembelian " + p.getPurchaseNumber(), sb.toString());
+        } catch (Exception ex) {
+            Theme.showError(this, "Gagal memuat detail pembelian: " + ex.getMessage());
         }
     }
 
