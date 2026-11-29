@@ -115,4 +115,33 @@ public class Purchase implements Identifiable {
     public void setDetails(List<PurchaseDetail> details) {
         this.details = details != null ? details : new ArrayList<>();
     }
+
+    public void addDetail(PurchaseDetail detail) {
+        if (detail != null) {
+            this.details.add(detail);
+            recalculateTotal();
+        }
+    }
+
+    public BigDecimal recalculateTotal() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (PurchaseDetail detail : details) {
+            total = total.add(detail.calculateSubtotal());
+        }
+        this.totalAmount = total;
+        return this.totalAmount;
+    }
+
+    public int getTotalQuantity() {
+        int totalQty = 0;
+        for (PurchaseDetail detail : details) {
+            totalQty += detail.getQuantity();
+        }
+        return totalQty;
+    }
+
+    @Override
+    public String toString() {
+        return "Purchase{" + purchaseNumber + ", supplierId=" + supplierId + ", total=" + totalAmount + "}";
+    }
 }

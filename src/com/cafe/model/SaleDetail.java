@@ -105,4 +105,35 @@ public class SaleDetail implements Identifiable {
     public void setSelectedOptions(List<SaleDetailOption> selectedOptions) {
         this.selectedOptions = selectedOptions != null ? selectedOptions : new ArrayList<>();
     }
+
+    public void addSelectedOption(SaleDetailOption option) {
+        if (option != null) {
+            this.selectedOptions.add(option);
+        }
+    }
+
+    public BigDecimal getOptionsAdditionalPrice() {
+        BigDecimal total = BigDecimal.ZERO;
+        for (SaleDetailOption opt : selectedOptions) {
+            if (opt.getAdditionalPriceSnapshot() != null) {
+                total = total.add(opt.getAdditionalPriceSnapshot());
+            }
+        }
+        return total;
+    }
+
+    public BigDecimal calculateSubtotal() {
+        BigDecimal unit = unitPriceSnapshot != null ? unitPriceSnapshot : BigDecimal.ZERO;
+        return unit.multiply(BigDecimal.valueOf(Math.max(0, quantity)));
+    }
+
+    public BigDecimal recalculateSubtotal() {
+        this.subtotal = calculateSubtotal();
+        return this.subtotal;
+    }
+
+    @Override
+    public String toString() {
+        return productNameSnapshot + " x" + quantity + " (" + subtotal + ")";
+    }
 }
