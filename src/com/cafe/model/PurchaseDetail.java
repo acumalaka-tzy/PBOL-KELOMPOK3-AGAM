@@ -91,4 +91,20 @@ public class PurchaseDetail implements Identifiable {
     public void setSubtotal(BigDecimal subtotal) {
         this.subtotal = subtotal;
     }
+
+    public BigDecimal calculateSubtotal() {
+        BigDecimal price = purchasePrice != null ? purchasePrice : BigDecimal.ZERO;
+        return price.multiply(BigDecimal.valueOf(Math.max(0, quantity)));
+    }
+
+    public BigDecimal recalculateSubtotal() {
+        this.subtotal = calculateSubtotal();
+        return this.subtotal;
+    }
+
+    @Override
+    public String toString() {
+        return "PurchaseDetail{productId=" + productId + ", qty=" + quantity
+                + ", price=" + purchasePrice + ", subtotal=" + subtotal + "}";
+    }
 }

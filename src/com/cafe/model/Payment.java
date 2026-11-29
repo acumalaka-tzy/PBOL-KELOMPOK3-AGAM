@@ -99,4 +99,14 @@ public class Payment implements Identifiable {
     public void setPaymentDate(LocalDateTime paymentDate) {
         this.paymentDate = paymentDate;
     }
+
+    public boolean isPaid() {
+        return STATUS_PAID.equalsIgnoreCase(paymentStatus);
+    }
+
+    @Override
+    public String toString() {
+        return "Payment{saleId=" + saleId + ", method=" + paymentMethod
+                + ", paid=" + amountPaid + ", change=" + changeAmount + ", status=" + paymentStatus + "}";
+    }
 }
