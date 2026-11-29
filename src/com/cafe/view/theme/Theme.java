@@ -106,9 +106,13 @@ public final class Theme {
         UIManager.put("Table.selectionBackground", new Color(0xF6, 0xE3, 0xDE));
         UIManager.put("Table.selectionForeground", FOREGROUND);
         UIManager.put("Table.gridColor", BORDER);
+        UIManager.put("Table.showVerticalLines", true);
+        UIManager.put("Table.showHorizontalLines", true);
         UIManager.put("TableHeader.background", SECONDARY_BG);
         UIManager.put("TableHeader.foreground", FOREGROUND);
         UIManager.put("TableHeader.font", FONT_BODY_BOLD);
+        UIManager.put("TableHeader.separatorColor", BORDER);
+        UIManager.put("TableHeader.bottomSeparatorColor", BORDER);
 
         UIManager.put("TabbedPane.selectedBackground", SURFACE);
         UIManager.put("TabbedPane.underlineColor", PRIMARY);
@@ -140,9 +144,11 @@ public final class Theme {
     public static void styleTable(JTable table) {
         table.setFont(FONT_BODY);
         table.setRowHeight(34);
+        table.setShowGrid(true);
         table.setShowHorizontalLines(true);
-        table.setShowVerticalLines(false);
-        table.setIntercellSpacing(new Dimension(0, 1));
+        table.setShowVerticalLines(true);
+        table.setGridColor(BORDER);
+        table.setIntercellSpacing(new Dimension(1, 1));
         table.setFillsViewportHeight(true);
 
         JTableHeader header = table.getTableHeader();
@@ -152,9 +158,109 @@ public final class Theme {
             header.setReorderingAllowed(false);
         }
 
-        DefaultTableCellRenderer cellRenderer = new DefaultTableCellRenderer();
-        cellRenderer.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+        DefaultTableCellRenderer cellRenderer = new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable tbl, Object value, boolean isSelected, boolean hasFocus, int row, int column) {
+                super.getTableCellRendererComponent(tbl, value, isSelected, hasFocus, row, column);
+                setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+                String text = value != null ? value.toString() : "";
+                setToolTipText(text.isBlank() ? null : text);
+                return this;
+            }
+        };
         table.setDefaultRenderer(Object.class, cellRenderer);
+
+        autoFitColumns(table);
+        table.getModel().addTableModelListener(e ->
+                javax.swing.SwingUtilities.invokeLater(() -> autoFitColumns(table)));
+        table.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                autoFitColumns(table);
+            }
+        });
+    }
+
+    /**
+     * Menyesuaikan lebar seluruh kolom JTable agar sesuai teks header dan isi sel tanpa terpotong.
+     * Mengaktifkan scroll horizontal otomatis jika total lebar kolom melebihi lebar area tampil.
+     */
+    public static void autoFitColumns(JTable table) {
+        if (table.getColumnCount() == 0) {
+            return;
+        }
+        JTableHeader header = table.getTableHeader();
+        java.awt.FontMetrics headerFm = header != null ? header.getFontMetrics(header.getFont()) : null;
+        java.awt.FontMetrics cellFm = table.getFontMetrics(table.getFont());
+
+        int totalWidth = 0;
+        for (int col = 0; col < table.getColumnCount(); col++) {
+            javax.swing.table.TableColumn column = table.getColumnModel().getColumn(col);
+            Object headerVal = column.getHeaderValue();
+            int width = headerFm != null && headerVal != null
+                    ? headerFm.stringWidth(headerVal.toString()) + 24
+                    : 80;
+
+            for (int row = 0; row < table.getRowCount(); row++) {
+                Object val = table.getValueAt(row, col);
+                if (val != null) {
+                    int cellW = cellFm.stringWidth(val.toString()) + 24;
+                    if (cellW > width) {
+                        width = cellW;
+                    }
+                }
+            }
+
+            int maxAllowed = column.getMaxWidth();
+            if (maxAllowed > 0 && maxAllowed < 1000 && width > maxAllowed) {
+                width = maxAllowed;
+            }
+            width = Math.min(width, 520);
+
+            column.setMinWidth(Math.min(width, 60));
+            column.setPreferredWidth(width);
+            totalWidth += width;
+        }
+
+        int viewportWidth = table.getParent() != null ? table.getParent().getWidth() : 0;
+        if (viewportWidth > 0 && totalWidth <= viewportWidth) {
+            if (table.getAutoResizeMode() != JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS) {
+                table.setAutoResizeMode(JTable.AUTO_RESIZE_SUBSEQUENT_COLUMNS);
+            }
+        } else {
+            if (table.getAutoResizeMode() != JTable.AUTO_RESIZE_OFF) {
+                table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+            }
+        }
+    }
+
+    /**
+     * Mengaktifkan scroll horizontal pada JTable dan menetapkan lebar minimal setiap kolom
+     * agar teks tidak terpotong pada panel yang sempit.
+     */
+    public static void enableHorizontalScroll(JTable table, int... columnWidths) {
+        table.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
+        for (int i = 0; i < columnWidths.length && i < table.getColumnModel().getColumnCount(); i++) {
+            int width = columnWidths[i];
+            table.getColumnModel().getColumn(i).setPreferredWidth(width);
+            table.getColumnModel().getColumn(i).setMinWidth(Math.min(width, 60));
+        }
+    }
+
+    /**
+     * Menampilkan dialog detail teks lengkap dengan area gulir agar konten panjang terbaca utuh.
+     */
+    public static void showDetailDialog(Component parent, String title, String content) {
+        javax.swing.JTextArea area = new javax.swing.JTextArea(content);
+        area.setEditable(false);
+        area.setLineWrap(true);
+        area.setWrapStyleWord(true);
+        area.setFont(FONT_BODY);
+        area.setCaretPosition(0);
+        javax.swing.JScrollPane scroll = new javax.swing.JScrollPane(area);
+        scroll.setPreferredSize(new Dimension(500, 280));
+        JOptionPane.showMessageDialog(parent, scroll, title, JOptionPane.INFORMATION_MESSAGE);
     }
 
     public static void showSuccess(Component parent, String message) {
