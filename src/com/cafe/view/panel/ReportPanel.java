@@ -88,8 +88,8 @@ public class ReportPanel extends BasePanel {
         JPanel body = new JPanel(new BorderLayout(0, Theme.PADDING_SM));
         body.setOpaque(false);
 
-        // Filter bar
-        JPanel filterCard = createCardPanel(new FlowLayout(FlowLayout.LEFT, Theme.PADDING_SM, 4));
+        // Filter bar responsif 2 baris agar tidak terpotong pada lebar minimum
+        JPanel filterCard = createCardPanel(new java.awt.GridLayout(2, 1, 0, Theme.PADDING_XS));
         startDateField = new JTextField(LocalDate.now().minusDays(30).toString(), 10);
         startDateField.setPreferredSize(new Dimension(115, Theme.CONTROL_HEIGHT));
         endDateField = new JTextField(LocalDate.now().toString(), 10);
@@ -98,20 +98,28 @@ public class ReportPanel extends BasePanel {
         categoryFilter = new JComboBox<>();
         categoryFilter.setPreferredSize(new Dimension(175, Theme.CONTROL_HEIGHT));
 
-        keywordField = new SearchField("Cari no. struk / kasir...", 15);
+        keywordField = new SearchField("Cari no. struk / kasir...", 18);
         keywordField.addActionListener(e -> loadAllData());
 
         PrimaryButton applyBtn = new PrimaryButton("Terapkan");
         applyBtn.addActionListener(e -> loadAllData());
 
-        filterCard.add(new JLabel("Dari:"));
-        filterCard.add(startDateField);
-        filterCard.add(new JLabel("Sampai:"));
-        filterCard.add(endDateField);
-        filterCard.add(new JLabel("Kategori:"));
-        filterCard.add(categoryFilter);
-        filterCard.add(keywordField);
-        filterCard.add(applyBtn);
+        JPanel filterRow1 = new JPanel(new FlowLayout(FlowLayout.LEFT, Theme.PADDING_SM, 2));
+        filterRow1.setOpaque(false);
+        filterRow1.add(new JLabel("Dari:"));
+        filterRow1.add(startDateField);
+        filterRow1.add(new JLabel("Sampai:"));
+        filterRow1.add(endDateField);
+        filterRow1.add(new JLabel("Kategori:"));
+        filterRow1.add(categoryFilter);
+
+        JPanel filterRow2 = new JPanel(new BorderLayout(Theme.PADDING_SM, 0));
+        filterRow2.setOpaque(false);
+        filterRow2.add(keywordField, BorderLayout.CENTER);
+        filterRow2.add(applyBtn, BorderLayout.EAST);
+
+        filterCard.add(filterRow1);
+        filterCard.add(filterRow2);
         body.add(filterCard, BorderLayout.NORTH);
 
         // Tabs
