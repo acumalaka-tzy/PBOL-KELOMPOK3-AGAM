@@ -1,6 +1,6 @@
 package com.cafe.view.panel;
 
-import com.cafe.model.Supplier;
+import com.cafe.model.master.Supplier;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.PrimaryButton;

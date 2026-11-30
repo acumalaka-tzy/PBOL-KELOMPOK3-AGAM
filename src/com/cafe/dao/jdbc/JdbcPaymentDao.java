@@ -2,7 +2,7 @@ package com.cafe.dao.jdbc;
 
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.PaymentDao;
-import com.cafe.model.Payment;
+import com.cafe.model.transaction.Payment;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

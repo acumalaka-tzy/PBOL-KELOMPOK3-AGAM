@@ -1,6 +1,6 @@
 package com.cafe.dao;
 
-import com.cafe.model.CafeSetting;
+import com.cafe.model.master.CafeSetting;
 
 import java.util.Optional;
 

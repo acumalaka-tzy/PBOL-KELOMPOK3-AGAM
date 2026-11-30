@@ -1,9 +1,9 @@
 package com.cafe.view.panel;
 
-import com.cafe.model.Product;
-import com.cafe.model.Purchase;
-import com.cafe.model.PurchaseDetail;
-import com.cafe.model.Supplier;
+import com.cafe.model.master.Product;
+import com.cafe.model.transaction.Purchase;
+import com.cafe.model.transaction.PurchaseDetail;
+import com.cafe.model.master.Supplier;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.PrimaryButton;

@@ -2,8 +2,8 @@ package com.cafe.dao.jdbc;
 
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.PurchaseDao;
-import com.cafe.model.Purchase;
-import com.cafe.model.PurchaseDetail;
+import com.cafe.model.transaction.Purchase;
+import com.cafe.model.transaction.PurchaseDetail;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

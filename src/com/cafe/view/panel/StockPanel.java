@@ -1,7 +1,7 @@
 package com.cafe.view.panel;
 
-import com.cafe.model.Product;
-import com.cafe.model.StockMovement;
+import com.cafe.model.master.Product;
+import com.cafe.model.transaction.StockMovement;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.SecondaryButton;

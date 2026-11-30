@@ -1,8 +1,8 @@
 package com.cafe.view.dialog;
 
-import com.cafe.model.Product;
-import com.cafe.model.ProductOptionGroup;
-import com.cafe.model.ProductOptionValue;
+import com.cafe.model.master.Product;
+import com.cafe.model.master.ProductOptionGroup;
+import com.cafe.model.master.ProductOptionValue;
 import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.SecondaryButton;
 import com.cafe.view.theme.Theme;

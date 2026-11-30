@@ -1,7 +1,7 @@
 package com.cafe.dao;
 
-import com.cafe.model.ProductOptionGroup;
-import com.cafe.model.ProductOptionValue;
+import com.cafe.model.master.ProductOptionGroup;
+import com.cafe.model.master.ProductOptionValue;
 
 import java.util.List;
 import java.util.Optional;

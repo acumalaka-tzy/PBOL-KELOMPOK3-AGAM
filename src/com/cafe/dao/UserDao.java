@@ -1,6 +1,6 @@
 package com.cafe.dao;
 
-import com.cafe.model.User;
+import com.cafe.model.user.User;
 
 import java.util.List;
 import java.util.Optional;

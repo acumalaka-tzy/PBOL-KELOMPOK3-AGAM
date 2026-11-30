@@ -3,8 +3,8 @@ package com.cafe.dao.jdbc;
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.ProductOptionDao;
 import com.cafe.exception.DataAccessException;
-import com.cafe.model.ProductOptionGroup;
-import com.cafe.model.ProductOptionValue;
+import com.cafe.model.master.ProductOptionGroup;
+import com.cafe.model.master.ProductOptionValue;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
