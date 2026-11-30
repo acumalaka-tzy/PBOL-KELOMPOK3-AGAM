@@ -3,11 +3,11 @@ package com.cafe.dao.jdbc;
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.SaleDao;
 import com.cafe.exception.DataAccessException;
-import com.cafe.model.Payment;
-import com.cafe.model.Sale;
-import com.cafe.model.SaleDetail;
-import com.cafe.model.SaleDetailOption;
-import com.cafe.model.ServiceType;
+import com.cafe.model.transaction.Payment;
+import com.cafe.model.transaction.Sale;
+import com.cafe.model.transaction.SaleDetail;
+import com.cafe.model.transaction.SaleDetailOption;
+import com.cafe.model.transaction.ServiceType;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

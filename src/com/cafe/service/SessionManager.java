@@ -2,8 +2,8 @@ package com.cafe.service;
 
 import com.cafe.exception.AuthenticationException;
 import com.cafe.exception.UnauthorizedAccessException;
-import com.cafe.model.Feature;
-import com.cafe.model.User;
+import com.cafe.model.user.Feature;
+import com.cafe.model.user.User;
 
 /**
  * Mengelola sesi pengguna yang sedang login dan pemeriksaan hak akses berbasis role.

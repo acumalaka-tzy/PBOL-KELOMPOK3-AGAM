@@ -1,6 +1,6 @@
 package com.cafe.dao;
 
-import com.cafe.model.Supplier;
+import com.cafe.model.master.Supplier;
 
 import java.util.List;
 import java.util.Optional;

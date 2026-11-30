@@ -2,7 +2,7 @@ package com.cafe.dao.jdbc;
 
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.CafeSettingDao;
-import com.cafe.model.CafeSetting;
+import com.cafe.model.master.CafeSetting;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -6,8 +6,8 @@ import com.cafe.exception.InvalidPaymentException;
 import com.cafe.exception.ResourceNotFoundException;
 import com.cafe.exception.UnauthorizedAccessException;
 import com.cafe.exception.ValidationException;
-import com.cafe.model.Feature;
-import com.cafe.model.Payment;
+import com.cafe.model.user.Feature;
+import com.cafe.model.transaction.Payment;
 import com.cafe.util.ValidationUtil;
 
 import java.math.BigDecimal;

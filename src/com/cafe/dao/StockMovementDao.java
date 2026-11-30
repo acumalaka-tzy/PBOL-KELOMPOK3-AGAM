@@ -1,6 +1,6 @@
 package com.cafe.dao;
 
-import com.cafe.model.StockMovement;
+import com.cafe.model.transaction.StockMovement;
 
 import java.time.LocalDate;
 import java.util.List;

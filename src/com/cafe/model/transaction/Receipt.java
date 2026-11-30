@@ -1,4 +1,7 @@
-package com.cafe.model;
+package com.cafe.model.transaction;
+
+import com.cafe.model.contract.Printable;
+import com.cafe.model.master.CafeSetting;
 
 import com.cafe.util.FormatUtil;
 

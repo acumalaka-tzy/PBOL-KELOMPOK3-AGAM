@@ -1,4 +1,6 @@
-package com.cafe.model;
+package com.cafe.model.report;
+
+import com.cafe.model.contract.Exportable;
 
 import com.cafe.util.FormatUtil;
 

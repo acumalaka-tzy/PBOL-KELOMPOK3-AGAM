@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.transaction;
 
 /**
  * Jenis pelayanan pesanan POS pada Warkop Agam Medan.

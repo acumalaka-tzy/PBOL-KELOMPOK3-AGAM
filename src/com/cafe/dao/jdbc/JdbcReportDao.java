@@ -3,12 +3,12 @@ package com.cafe.dao.jdbc;
 import com.cafe.dao.ProductDao;
 import com.cafe.dao.ReportDao;
 import com.cafe.dao.SaleDao;
-import com.cafe.model.DashboardSummary;
-import com.cafe.model.Product;
-import com.cafe.model.PurchaseReportRow;
-import com.cafe.model.Sale;
-import com.cafe.model.SalesReportRow;
-import com.cafe.model.TopProductReportRow;
+import com.cafe.model.report.DashboardSummary;
+import com.cafe.model.master.Product;
+import com.cafe.model.report.PurchaseReportRow;
+import com.cafe.model.transaction.Sale;
+import com.cafe.model.report.SalesReportRow;
+import com.cafe.model.report.TopProductReportRow;
 
 import java.math.BigDecimal;
 import java.sql.Timestamp;

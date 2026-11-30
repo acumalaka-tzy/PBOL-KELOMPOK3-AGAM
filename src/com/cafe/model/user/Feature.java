@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.user;
 
 /**
  * Daftar fitur aplikasi untuk pengendalian hak akses berbasis role.

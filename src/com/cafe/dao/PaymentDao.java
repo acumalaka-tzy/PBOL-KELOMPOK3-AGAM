@@ -1,6 +1,6 @@
 package com.cafe.dao;
 
-import com.cafe.model.Payment;
+import com.cafe.model.transaction.Payment;
 
 import java.time.LocalDate;
 import java.util.List;

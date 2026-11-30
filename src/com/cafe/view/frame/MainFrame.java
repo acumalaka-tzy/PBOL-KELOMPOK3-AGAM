@@ -1,7 +1,7 @@
 package com.cafe.view.frame;
 
-import com.cafe.model.Feature;
-import com.cafe.model.User;
+import com.cafe.model.user.Feature;
+import com.cafe.model.user.User;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.base.BasePanel;
