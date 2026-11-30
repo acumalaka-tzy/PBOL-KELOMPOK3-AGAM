@@ -1,4 +1,4 @@
-package com.cafe.service;
+package com.cafe.service.auth;
 
 import com.cafe.dao.UserDao;
 import com.cafe.exception.AuthenticationException;
