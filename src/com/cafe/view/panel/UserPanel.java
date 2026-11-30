@@ -6,6 +6,7 @@ import com.cafe.view.AppContext;
 import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.SearchField;
 import com.cafe.view.component.SecondaryButton;
+import com.cafe.view.component.StatusCellRenderer;
 import com.cafe.view.component.base.BasePanel;
 import com.cafe.view.theme.Theme;
 
@@ -87,6 +88,7 @@ public class UserPanel extends BasePanel {
         Theme.styleTable(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         table.getColumnModel().getColumn(0).setMaxWidth(60);
+        table.getColumnModel().getColumn(4).setCellRenderer(new StatusCellRenderer());
 
         table.addMouseListener(new MouseAdapter() {
             @Override

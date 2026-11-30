@@ -5,6 +5,7 @@ import com.cafe.model.StockMovement;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.SecondaryButton;
+import com.cafe.view.component.StatusCellRenderer;
 import com.cafe.view.component.base.BasePanel;
 import com.cafe.view.theme.Theme;
 
@@ -80,6 +81,7 @@ public class StockPanel extends BasePanel {
         Theme.styleTable(stockTable);
         stockTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         stockTable.getColumnModel().getColumn(0).setMaxWidth(55);
+        stockTable.getColumnModel().getColumn(5).setCellRenderer(new StatusCellRenderer());
         stockTable.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 selectProduct();

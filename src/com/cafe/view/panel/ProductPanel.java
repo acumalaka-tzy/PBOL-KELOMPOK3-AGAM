@@ -8,6 +8,7 @@ import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.RupiahField;
 import com.cafe.view.component.SearchField;
 import com.cafe.view.component.SecondaryButton;
+import com.cafe.view.component.StatusCellRenderer;
 import com.cafe.view.component.base.BasePanel;
 import com.cafe.view.theme.Theme;
 
@@ -114,6 +115,7 @@ public class ProductPanel extends BasePanel {
         table.getColumnModel().getColumn(0).setMaxWidth(55);
         table.getColumnModel().getColumn(4).setMaxWidth(70);
         table.getColumnModel().getColumn(5).setMaxWidth(60);
+        table.getColumnModel().getColumn(6).setCellRenderer(new StatusCellRenderer());
 
         JPopupMenu popupMenu = new JPopupMenu();
         JMenuItem toggleItem = new JMenuItem("Ubah Status Ketersediaan");
