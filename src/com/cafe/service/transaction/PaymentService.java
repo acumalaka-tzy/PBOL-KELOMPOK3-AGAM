@@ -1,4 +1,6 @@
-package com.cafe.service;
+package com.cafe.service.transaction;
+
+import com.cafe.service.auth.AuthService;
 
 import com.cafe.dao.PaymentDao;
 import com.cafe.exception.AuthenticationException;

@@ -46,11 +46,11 @@ import com.cafe.model.transaction.StockMovement;
 import com.cafe.model.master.Supplier;
 import com.cafe.model.report.TopProductReportRow;
 import com.cafe.model.user.User;
-import com.cafe.service.AuthService;
-import com.cafe.service.CategoryService;
-import com.cafe.service.ProductService;
-import com.cafe.service.SupplierService;
-import com.cafe.service.UserService;
+import com.cafe.service.auth.AuthService;
+import com.cafe.service.master.CategoryService;
+import com.cafe.service.master.ProductService;
+import com.cafe.service.master.SupplierService;
+import com.cafe.service.auth.UserService;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

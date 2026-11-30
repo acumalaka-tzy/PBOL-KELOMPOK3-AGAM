@@ -1,4 +1,7 @@
-package com.cafe.service;
+package com.cafe.service.transaction;
+
+import com.cafe.service.auth.AuthService;
+import com.cafe.service.master.ProductService;
 
 import com.cafe.dao.CafeSettingDao;
 import com.cafe.dao.ProductDao;
