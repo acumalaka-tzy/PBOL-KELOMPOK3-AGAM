@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.contract;
 
 /**
  * Kontrak dasar untuk entitas model yang memiliki identifier numerik.

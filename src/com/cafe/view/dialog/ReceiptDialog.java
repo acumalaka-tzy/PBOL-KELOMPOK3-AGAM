@@ -1,9 +1,9 @@
 package com.cafe.view.dialog;
 
-import com.cafe.model.CafeSetting;
-import com.cafe.model.Payment;
-import com.cafe.model.Receipt;
-import com.cafe.model.Sale;
+import com.cafe.model.master.CafeSetting;
+import com.cafe.model.transaction.Payment;
+import com.cafe.model.transaction.Receipt;
+import com.cafe.model.transaction.Sale;
 import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.SecondaryButton;
 import com.cafe.view.theme.Theme;

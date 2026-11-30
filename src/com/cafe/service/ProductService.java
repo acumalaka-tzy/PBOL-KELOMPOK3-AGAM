@@ -9,11 +9,11 @@ import com.cafe.exception.DuplicateDataException;
 import com.cafe.exception.ResourceNotFoundException;
 import com.cafe.exception.UnauthorizedAccessException;
 import com.cafe.exception.ValidationException;
-import com.cafe.model.Category;
-import com.cafe.model.Feature;
-import com.cafe.model.Product;
-import com.cafe.model.ProductOptionGroup;
-import com.cafe.model.ProductOptionValue;
+import com.cafe.model.master.Category;
+import com.cafe.model.user.Feature;
+import com.cafe.model.master.Product;
+import com.cafe.model.master.ProductOptionGroup;
+import com.cafe.model.master.ProductOptionValue;
 import com.cafe.util.ValidationUtil;
 
 import java.math.BigDecimal;

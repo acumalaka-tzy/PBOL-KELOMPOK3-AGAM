@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.report;
 
 import java.math.BigDecimal;
 

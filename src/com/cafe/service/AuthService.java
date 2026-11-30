@@ -4,8 +4,8 @@ import com.cafe.dao.UserDao;
 import com.cafe.exception.AuthenticationException;
 import com.cafe.exception.UnauthorizedAccessException;
 import com.cafe.exception.ValidationException;
-import com.cafe.model.Feature;
-import com.cafe.model.User;
+import com.cafe.model.user.Feature;
+import com.cafe.model.user.User;
 import com.cafe.util.PasswordUtil;
 import com.cafe.util.ValidationUtil;
 

@@ -1,8 +1,8 @@
 package com.cafe.dao;
 
-import com.cafe.model.Sale;
-import com.cafe.model.SaleDetail;
-import com.cafe.model.ServiceType;
+import com.cafe.model.transaction.Sale;
+import com.cafe.model.transaction.SaleDetail;
+import com.cafe.model.transaction.ServiceType;
 
 import java.time.LocalDate;
 import java.util.List;

@@ -6,11 +6,11 @@ import com.cafe.exception.DuplicateDataException;
 import com.cafe.exception.ResourceNotFoundException;
 import com.cafe.exception.UnauthorizedAccessException;
 import com.cafe.exception.ValidationException;
-import com.cafe.model.Admin;
-import com.cafe.model.Cashier;
-import com.cafe.model.Feature;
-import com.cafe.model.Role;
-import com.cafe.model.User;
+import com.cafe.model.user.Admin;
+import com.cafe.model.user.Cashier;
+import com.cafe.model.user.Feature;
+import com.cafe.model.user.Role;
+import com.cafe.model.user.User;
 import com.cafe.util.PasswordUtil;
 import com.cafe.util.ValidationUtil;
 

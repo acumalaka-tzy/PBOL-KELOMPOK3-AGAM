@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.transaction;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

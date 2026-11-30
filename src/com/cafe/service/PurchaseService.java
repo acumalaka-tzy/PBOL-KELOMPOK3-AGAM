@@ -9,12 +9,12 @@ import com.cafe.exception.InvalidPaymentException;
 import com.cafe.exception.ResourceNotFoundException;
 import com.cafe.exception.UnauthorizedAccessException;
 import com.cafe.exception.ValidationException;
-import com.cafe.model.Feature;
-import com.cafe.model.Product;
-import com.cafe.model.Purchase;
-import com.cafe.model.PurchaseDetail;
-import com.cafe.model.Supplier;
-import com.cafe.model.User;
+import com.cafe.model.user.Feature;
+import com.cafe.model.master.Product;
+import com.cafe.model.transaction.Purchase;
+import com.cafe.model.transaction.PurchaseDetail;
+import com.cafe.model.master.Supplier;
+import com.cafe.model.user.User;
 import com.cafe.util.TransactionUtil;
 import com.cafe.util.ValidationUtil;
 

@@ -1,13 +1,13 @@
 package com.cafe.view.panel;
 
-import com.cafe.model.Category;
-import com.cafe.model.Product;
-import com.cafe.model.ProductOptionGroup;
-import com.cafe.model.ProductOptionValue;
-import com.cafe.model.Sale;
-import com.cafe.model.SaleDetail;
-import com.cafe.model.SaleDetailOption;
-import com.cafe.model.ServiceType;
+import com.cafe.model.master.Category;
+import com.cafe.model.master.Product;
+import com.cafe.model.master.ProductOptionGroup;
+import com.cafe.model.master.ProductOptionValue;
+import com.cafe.model.transaction.Sale;
+import com.cafe.model.transaction.SaleDetail;
+import com.cafe.model.transaction.SaleDetailOption;
+import com.cafe.model.transaction.ServiceType;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.PrimaryButton;

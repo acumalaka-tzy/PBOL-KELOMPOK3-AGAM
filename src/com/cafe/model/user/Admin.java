@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.user;
 
 import java.time.LocalDateTime;
 

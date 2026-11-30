@@ -1,4 +1,4 @@
-package com.cafe.model;
+package com.cafe.model.user;
 
 /**
  * Role pengguna pada sistem Warkop Agam POS.

@@ -1,4 +1,7 @@
-package com.cafe.model;
+package com.cafe.model.report;
+
+import com.cafe.model.master.Product;
+import com.cafe.model.transaction.Sale;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

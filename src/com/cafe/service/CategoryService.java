@@ -7,8 +7,8 @@ import com.cafe.exception.DuplicateDataException;
 import com.cafe.exception.ResourceNotFoundException;
 import com.cafe.exception.UnauthorizedAccessException;
 import com.cafe.exception.ValidationException;
-import com.cafe.model.Category;
-import com.cafe.model.Feature;
+import com.cafe.model.master.Category;
+import com.cafe.model.user.Feature;
 import com.cafe.util.ValidationUtil;
 
 import java.util.List;

@@ -1,4 +1,6 @@
-package com.cafe.model;
+package com.cafe.model.transaction;
+
+import com.cafe.model.contract.Identifiable;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

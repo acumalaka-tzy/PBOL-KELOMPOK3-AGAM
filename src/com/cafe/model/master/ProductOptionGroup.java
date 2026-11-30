@@ -1,4 +1,6 @@
-package com.cafe.model;
+package com.cafe.model.master;
+
+import com.cafe.model.contract.Identifiable;
 
 import java.util.ArrayList;
 import java.util.List;

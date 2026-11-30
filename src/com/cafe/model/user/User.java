@@ -1,4 +1,6 @@
-package com.cafe.model;
+package com.cafe.model.user;
+
+import com.cafe.model.contract.Identifiable;
 
 import java.time.LocalDateTime;
 

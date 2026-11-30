@@ -1,30 +1,30 @@
-package com.cafe.model;
+package com.cafe.model.master;
+
+import com.cafe.model.contract.Identifiable;
 
 import java.time.LocalDateTime;
 
 /**
- * Model pemasok barang/bahan untuk pembelian stok.
+ * Model kategori produk Warkop Agam.
  */
-public class Supplier implements Identifiable {
+public class Category implements Identifiable {
     private int id;
     private String name;
-    private String phone;
-    private String address;
+    private String description;
     private LocalDateTime createdAt;
 
-    public Supplier() {
+    public Category() {
         this.createdAt = LocalDateTime.now();
     }
 
-    public Supplier(String name, String phone, String address) {
-        this(0, name, phone, address, LocalDateTime.now());
+    public Category(String name, String description) {
+        this(0, name, description, LocalDateTime.now());
     }
 
-    public Supplier(int id, String name, String phone, String address, LocalDateTime createdAt) {
+    public Category(int id, String name, String description, LocalDateTime createdAt) {
         this.id = id;
         this.name = name;
-        this.phone = phone;
-        this.address = address;
+        this.description = description;
         this.createdAt = createdAt != null ? createdAt : LocalDateTime.now();
     }
 
@@ -46,20 +46,12 @@ public class Supplier implements Identifiable {
         this.name = name;
     }
 
-    public String getPhone() {
-        return phone;
+    public String getDescription() {
+        return description;
     }
 
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public LocalDateTime getCreatedAt() {
