@@ -1,14 +1,14 @@
 package com.cafe.view.panel;
 
-import com.cafe.model.Category;
-import com.cafe.model.Feature;
-import com.cafe.model.Payment;
-import com.cafe.model.Product;
-import com.cafe.model.PurchaseReportRow;
-import com.cafe.model.Sale;
-import com.cafe.model.SaleDetail;
-import com.cafe.model.SalesReportRow;
-import com.cafe.model.TopProductReportRow;
+import com.cafe.model.master.Category;
+import com.cafe.model.user.Feature;
+import com.cafe.model.transaction.Payment;
+import com.cafe.model.master.Product;
+import com.cafe.model.report.PurchaseReportRow;
+import com.cafe.model.transaction.Sale;
+import com.cafe.model.transaction.SaleDetail;
+import com.cafe.model.report.SalesReportRow;
+import com.cafe.model.report.TopProductReportRow;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.PrimaryButton;
 import com.cafe.view.component.SearchField;

@@ -1,8 +1,8 @@
 package com.cafe.view.panel;
 
-import com.cafe.model.DashboardSummary;
-import com.cafe.model.Product;
-import com.cafe.model.Sale;
+import com.cafe.model.report.DashboardSummary;
+import com.cafe.model.master.Product;
+import com.cafe.model.transaction.Sale;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.MetricCard;
 import com.cafe.view.component.SecondaryButton;

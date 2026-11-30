@@ -2,7 +2,7 @@ package com.cafe.dao.jdbc;
 
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.StockMovementDao;
-import com.cafe.model.StockMovement;
+import com.cafe.model.transaction.StockMovement;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

@@ -1,7 +1,7 @@
 package com.cafe.dao;
 
-import com.cafe.model.Purchase;
-import com.cafe.model.PurchaseDetail;
+import com.cafe.model.transaction.Purchase;
+import com.cafe.model.transaction.PurchaseDetail;
 
 import java.time.LocalDate;
 import java.util.List;

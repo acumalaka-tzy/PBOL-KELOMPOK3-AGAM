@@ -3,7 +3,7 @@ package com.cafe.dao.jdbc;
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.SupplierDao;
 import com.cafe.exception.DataAccessException;
-import com.cafe.model.Supplier;
+import com.cafe.model.master.Supplier;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;

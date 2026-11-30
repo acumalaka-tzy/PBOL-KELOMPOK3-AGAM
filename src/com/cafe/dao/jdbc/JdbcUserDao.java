@@ -3,10 +3,10 @@ package com.cafe.dao.jdbc;
 import com.cafe.config.DatabaseConnection;
 import com.cafe.dao.UserDao;
 import com.cafe.exception.DataAccessException;
-import com.cafe.model.Admin;
-import com.cafe.model.Cashier;
-import com.cafe.model.Role;
-import com.cafe.model.User;
+import com.cafe.model.user.Admin;
+import com.cafe.model.user.Cashier;
+import com.cafe.model.user.Role;
+import com.cafe.model.user.User;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
