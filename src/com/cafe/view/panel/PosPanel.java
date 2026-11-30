@@ -76,22 +76,26 @@ public class PosPanel extends BasePanel {
 
         // Panel Kiri: Katalog Produk
         JPanel leftCard = createCardPanel(new BorderLayout(0, Theme.PADDING_SM));
-        JPanel filterBar = new JPanel(new FlowLayout(FlowLayout.LEFT, Theme.PADDING_XS, 0));
+        JPanel filterBar = new JPanel(new BorderLayout(Theme.PADDING_XS, 0));
         filterBar.setOpaque(false);
 
-        searchField = new SearchField("Cari menu...", 16);
+        searchField = new SearchField("Cari menu...", 12);
         searchField.addActionListener(e -> loadCatalog());
 
         categoryFilter = new JComboBox<>();
-        categoryFilter.setPreferredSize(new Dimension(180, Theme.CONTROL_HEIGHT));
+        categoryFilter.setPreferredSize(new Dimension(160, Theme.CONTROL_HEIGHT));
         categoryFilter.addActionListener(e -> loadCatalog());
 
         PrimaryButton searchBtn = new PrimaryButton("Cari");
         searchBtn.addActionListener(e -> loadCatalog());
 
-        filterBar.add(searchField);
-        filterBar.add(categoryFilter);
-        filterBar.add(searchBtn);
+        JPanel filterEast = new JPanel(new FlowLayout(FlowLayout.RIGHT, Theme.PADDING_XS, 0));
+        filterEast.setOpaque(false);
+        filterEast.add(categoryFilter);
+        filterEast.add(searchBtn);
+
+        filterBar.add(searchField, BorderLayout.CENTER);
+        filterBar.add(filterEast, BorderLayout.EAST);
         leftCard.add(filterBar, BorderLayout.NORTH);
 
         catalogModel = new DefaultTableModel(new String[]{"Menu", "Kategori", "Harga", "Stok"}, 0) {
