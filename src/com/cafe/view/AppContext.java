@@ -132,6 +132,26 @@ public class AppContext {
                 "Terima kasih telah berkunjung ke Warkop Agam Medan!"));
     }
 
+    public CafeSetting saveCafeSetting(String cafeName, String address, String phone, String receiptFooter)
+            throws AuthenticationException, UnauthorizedAccessException, ValidationException {
+        authService.requireAdmin();
+        if (cafeName == null || cafeName.isBlank()) {
+            throw new ValidationException("Nama kafe wajib diisi.");
+        }
+        if (address == null || address.isBlank()) {
+            throw new ValidationException("Alamat kafe wajib diisi.");
+        }
+        if (phone == null || phone.isBlank()) {
+            throw new ValidationException("Nomor telepon kafe wajib diisi.");
+        }
+        CafeSetting current = getCafeSetting();
+        current.setCafeName(cafeName.trim());
+        current.setAddress(address.trim());
+        current.setPhone(phone.trim());
+        current.setReceiptFooter(receiptFooter != null ? receiptFooter.trim() : "");
+        return cafeSettingDao.saveOrUpdate(current);
+    }
+
     // --- Transaksi POS & Pembayaran Tunai ---
 
     public Sale checkoutSale(ServiceType serviceType, String tableNumber,

@@ -5,6 +5,7 @@ import com.cafe.model.User;
 import com.cafe.view.AppContext;
 import com.cafe.view.component.DangerButton;
 import com.cafe.view.component.base.BasePanel;
+import com.cafe.view.dialog.CafeSettingDialog;
 import com.cafe.view.panel.CategoryPanel;
 import com.cafe.view.panel.DashboardPanel;
 import com.cafe.view.panel.PosPanel;
@@ -220,11 +221,16 @@ public class MainFrame extends JFrame {
         JMenu fileMenu = new JMenu("Aplikasi");
         JMenuItem refreshItem = new JMenuItem("Segarkan Halaman");
         refreshItem.addActionListener(e -> refreshCurrentPage());
+        fileMenu.add(refreshItem);
+        if (currentUser.isAdmin()) {
+            JMenuItem settingItem = new JMenuItem("Pengaturan Kafe & Struk");
+            settingItem.addActionListener(e -> new CafeSettingDialog(this, appContext).setVisible(true));
+            fileMenu.add(settingItem);
+        }
         JMenuItem logoutItem = new JMenuItem("Logout");
         logoutItem.addActionListener(e -> performLogout());
         JMenuItem exitItem = new JMenuItem("Keluar");
         exitItem.addActionListener(e -> System.exit(0));
-        fileMenu.add(refreshItem);
         fileMenu.addSeparator();
         fileMenu.add(logoutItem);
         fileMenu.add(exitItem);
